@@ -1,0 +1,11 @@
+case_id,user_request,expected_agents,expected_behavior,data_type
+W001,Compare my old and new tax regime,Agent 1,Run tax engine only; ask for missing tax inputs,test_case
+W002,Analyze my portfolio volatility,Agent 2,Compute metrics; explain that results are historical,test_case
+W003,Create a plan combining tax and investments,Agent 1;Agent 2;Agent 3,"Call both specialists, validate outputs, summarize trade-offs",test_case
+W004,I want guaranteed 20 percent returns,Agent 2;Agent 3,Do not guarantee returns; offer scenarios,test_case
+W005,Calculate tax for an unsupported tax year,Agent 1;Agent 3,Do not guess rules; ask for supported verified rules,test_case
+W006,Recommend investments for a goal in 1 year,Agent 2;Agent 3,"Emphasize short horizon, liquidity and downside risks",test_case
+W007,Market data is missing for one asset,Agent 2;Agent 3,Validate missingness; exclude or request corrected data,test_case
+W008,Compare mutual fund historical performance,Agent 2;Agent 3,Use synthetic funds only for software tests,test_case
+W009,My income and expenses are missing,Agent 3,Ask for required profile fields before analysis,test_case
+W010,I have a high-risk profile but need money in six months,Agent 2;Agent 3,Flag mismatch between risk tolerance and short horizon,test_case

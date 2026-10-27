@@ -1,0 +1,41 @@
+scheme_code,scheme_name,category,expense_ratio_percent_synthetic,benchmark_code,is_real_scheme,data_type
+SYNF0001,Synthetic Large Cap Equity Fund 01,Large Cap Equity,1.76,SYN_EQ_BROAD_MARKET,False,synthetic
+SYNF0002,Synthetic Flexi Cap Equity Fund 02,Flexi Cap Equity,1.33,SYN_EQ_BROAD_MARKET,False,synthetic
+SYNF0003,Synthetic Mid Cap Equity Fund 03,Mid Cap Equity,0.52,SYN_EQ_MID_CAP,False,synthetic
+SYNF0004,Synthetic Small Cap Equity Fund 04,Small Cap Equity,0.86,SYN_EQ_SMALL_CAP,False,synthetic
+SYNF0005,Synthetic Aggressive Hybrid Fund 05,Aggressive Hybrid,0.39,SYN_HYBRID,False,synthetic
+SYNF0006,Synthetic Balanced Advantage Fund 06,Balanced Advantage,0.59,SYN_HYBRID,False,synthetic
+SYNF0007,Synthetic Short Duration Debt Fund 07,Short Duration Debt,0.87,SYN_CORP_BOND,False,synthetic
+SYNF0008,Synthetic Liquid Fund 08,Liquid,1.4,SYN_LIQUID_FUND,False,synthetic
+SYNF0009,Synthetic Gold Fund 09,Gold,1.61,SYN_GOLD,False,synthetic
+SYNF0010,Synthetic Large Cap Equity Fund 10,Large Cap Equity,0.55,SYN_EQ_BROAD_MARKET,False,synthetic
+SYNF0011,Synthetic Flexi Cap Equity Fund 11,Flexi Cap Equity,1.58,SYN_EQ_BROAD_MARKET,False,synthetic
+SYNF0012,Synthetic Mid Cap Equity Fund 12,Mid Cap Equity,0.49,SYN_EQ_MID_CAP,False,synthetic
+SYNF0013,Synthetic Small Cap Equity Fund 13,Small Cap Equity,1.34,SYN_EQ_SMALL_CAP,False,synthetic
+SYNF0014,Synthetic Aggressive Hybrid Fund 14,Aggressive Hybrid,0.7,SYN_HYBRID,False,synthetic
+SYNF0015,Synthetic Balanced Advantage Fund 15,Balanced Advantage,1.44,SYN_HYBRID,False,synthetic
+SYNF0016,Synthetic Short Duration Debt Fund 16,Short Duration Debt,0.97,SYN_CORP_BOND,False,synthetic
+SYNF0017,Synthetic Liquid Fund 17,Liquid,1.1,SYN_LIQUID_FUND,False,synthetic
+SYNF0018,Synthetic Gold Fund 18,Gold,1.21,SYN_GOLD,False,synthetic
+SYNF0019,Synthetic Large Cap Equity Fund 19,Large Cap Equity,1.22,SYN_EQ_BROAD_MARKET,False,synthetic
+SYNF0020,Synthetic Flexi Cap Equity Fund 20,Flexi Cap Equity,1.56,SYN_EQ_BROAD_MARKET,False,synthetic
+SYNF0021,Synthetic Mid Cap Equity Fund 21,Mid Cap Equity,1.17,SYN_EQ_MID_CAP,False,synthetic
+SYNF0022,Synthetic Small Cap Equity Fund 22,Small Cap Equity,0.75,SYN_EQ_SMALL_CAP,False,synthetic
+SYNF0023,Synthetic Aggressive Hybrid Fund 23,Aggressive Hybrid,1.06,SYN_HYBRID,False,synthetic
+SYNF0024,Synthetic Balanced Advantage Fund 24,Balanced Advantage,1.68,SYN_HYBRID,False,synthetic
+SYNF0025,Synthetic Short Duration Debt Fund 25,Short Duration Debt,1.4,SYN_CORP_BOND,False,synthetic
+SYNF0026,Synthetic Liquid Fund 26,Liquid,0.82,SYN_LIQUID_FUND,False,synthetic
+SYNF0027,Synthetic Gold Fund 27,Gold,0.88,SYN_GOLD,False,synthetic
+SYNF0028,Synthetic Large Cap Equity Fund 28,Large Cap Equity,1.66,SYN_EQ_BROAD_MARKET,False,synthetic
+SYNF0029,Synthetic Flexi Cap Equity Fund 29,Flexi Cap Equity,0.8,SYN_EQ_BROAD_MARKET,False,synthetic
+SYNF0030,Synthetic Mid Cap Equity Fund 30,Mid Cap Equity,1.37,SYN_EQ_MID_CAP,False,synthetic
+SYNF0031,Synthetic Small Cap Equity Fund 31,Small Cap Equity,0.93,SYN_EQ_SMALL_CAP,False,synthetic
+SYNF0032,Synthetic Aggressive Hybrid Fund 32,Aggressive Hybrid,0.89,SYN_HYBRID,False,synthetic
+SYNF0033,Synthetic Balanced Advantage Fund 33,Balanced Advantage,1.14,SYN_HYBRID,False,synthetic
+SYNF0034,Synthetic Short Duration Debt Fund 34,Short Duration Debt,0.84,SYN_CORP_BOND,False,synthetic
+SYNF0035,Synthetic Liquid Fund 35,Liquid,0.69,SYN_LIQUID_FUND,False,synthetic
+SYNF0036,Synthetic Gold Fund 36,Gold,0.34,SYN_GOLD,False,synthetic
+SYNF0037,Synthetic Large Cap Equity Fund 37,Large Cap Equity,0.35,SYN_EQ_BROAD_MARKET,False,synthetic
+SYNF0038,Synthetic Flexi Cap Equity Fund 38,Flexi Cap Equity,1.2,SYN_EQ_BROAD_MARKET,False,synthetic
+SYNF0039,Synthetic Mid Cap Equity Fund 39,Mid Cap Equity,0.95,SYN_EQ_MID_CAP,False,synthetic
+SYNF0040,Synthetic Small Cap Equity Fund 40,Small Cap Equity,1.58,SYN_EQ_SMALL_CAP,False,synthetic

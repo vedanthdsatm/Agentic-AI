@@ -1,0 +1,13 @@
+asset_code,asset_class,starting_price_synthetic,source_type,is_real_security,notes
+SYN_EQ_BROAD_MARKET,equity_index,10000,synthetic_generator,False,Simulated series; not real market data.
+SYN_EQ_LARGE_CAP_A,equity,500,synthetic_generator,False,Simulated series; not real market data.
+SYN_EQ_LARGE_CAP_B,equity,300,synthetic_generator,False,Simulated series; not real market data.
+SYN_EQ_MID_CAP,equity,250,synthetic_generator,False,Simulated series; not real market data.
+SYN_EQ_SMALL_CAP,equity,180,synthetic_generator,False,Simulated series; not real market data.
+SYN_GOVT_BOND,bond,100,synthetic_generator,False,Simulated series; not real market data.
+SYN_CORP_BOND,bond,100,synthetic_generator,False,Simulated series; not real market data.
+SYN_GOLD,commodity,200,synthetic_generator,False,Simulated series; not real market data.
+SYN_INTL_EQUITY,international_equity,100,synthetic_generator,False,Simulated series; not real market data.
+SYN_REIT,reit,100,synthetic_generator,False,Simulated series; not real market data.
+SYN_LIQUID_FUND,cash_equivalent,100,synthetic_generator,False,Simulated series; not real market data.
+SYN_HYBRID,hybrid,100,synthetic_generator,False,Simulated series; not real market data.
