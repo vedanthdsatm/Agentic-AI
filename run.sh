@@ -28,10 +28,19 @@ cleanup() {
 }
 trap cleanup SIGINT SIGTERM EXIT
 
+# Detect python interpreter with uvicorn installed
+if [ -x "/opt/anaconda3/bin/python" ]; then
+    PYTHON_CMD="/opt/anaconda3/bin/python"
+elif command -v python &>/dev/null && python -m uvicorn --version &>/dev/null; then
+    PYTHON_CMD="python"
+else
+    PYTHON_CMD="python3"
+fi
+
 # 3. Start Backend
 echo "Starting FastAPI Backend (Agent 1, Agent 2, Agent 3) on http://127.0.0.1:8001..."
 cd "$SCRIPT_DIR/backend"
-python3 -m uvicorn app.main:app --host 127.0.0.1 --port 8001 &
+"$PYTHON_CMD" -m uvicorn app.main:app --host 127.0.0.1 --port 8001 &
 BACKEND_PID=$!
 
 # Wait 2 seconds for backend to initialize
