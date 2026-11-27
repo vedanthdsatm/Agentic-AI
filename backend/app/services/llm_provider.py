@@ -145,8 +145,10 @@ class OpenAILLMProvider(BaseLLMProvider):
 def get_llm_provider() -> BaseLLMProvider:
     """Factory to retrieve configured LLM provider or deterministic fallback."""
     provider_pref = settings.LLM_PROVIDER
-    if provider_pref == "gemini" and settings.GEMINI_API_KEY:
-        return GeminiLLMProvider(api_key=settings.GEMINI_API_KEY, model_name=settings.LLM_MODEL)
-    elif provider_pref == "openai" and settings.OPENAI_API_KEY:
-        return OpenAILLMProvider(api_key=settings.OPENAI_API_KEY)
+    gemini_key = settings.GEMINI_API_KEY.strip()
+    openai_key = settings.OPENAI_API_KEY.strip()
+    if provider_pref == "gemini" and gemini_key and gemini_key.lower() != "none":
+        return GeminiLLMProvider(api_key=gemini_key, model_name=settings.LLM_MODEL)
+    elif provider_pref == "openai" and openai_key and openai_key.lower() != "none":
+        return OpenAILLMProvider(api_key=openai_key)
     return DeterministicDemoLLMProvider()
