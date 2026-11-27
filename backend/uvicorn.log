@@ -1,0 +1,50 @@
+INFO:     Started server process [65835]
+INFO:     Waiting for application startup.
+2026-10-27 15:13:43,234 [INFO] finance_system: Initializing database tables...
+2026-10-27 15:13:43,240 [INFO] finance_system: System startup complete.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56507 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56732 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59703 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59705 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59724 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59725 - "GET /api/profiles?limit=50&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59726 - "GET /api/profiles/U00001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59727 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59728 - "GET /api/profiles?limit=50&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59729 - "GET /api/profiles/U00001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59738 - "GET /api/advisory/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59737 - "POST /api/tax/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59736 - "POST /api/portfolio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59741 - "POST /api/tax/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59746 - "POST /api/tax/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59747 - "POST /api/tax/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59761 - "GET /api/advisory/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59760 - "POST /api/tax/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59763 - "POST /api/tax/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59766 - "GET /api/advisory/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59759 - "POST /api/portfolio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59762 - "POST /api/portfolio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59769 - "GET /api/goals/U00001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59772 - "GET /api/goals/U00001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59776 - "GET /api/advisory/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59779 - "GET /api/advisory/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59789 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59792 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59790 - "GET /api/profiles?limit=50&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59791 - "GET /api/profiles/U00001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59793 - "GET /api/profiles?limit=50&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59794 - "GET /api/profiles/U00001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59801 - "GET /api/advisory/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59800 - "POST /api/tax/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59799 - "POST /api/portfolio/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59813 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59816 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59814 - "GET /api/profiles?limit=50&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59818 - "GET /api/profiles/U00001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59815 - "GET /api/profiles/U00001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59817 - "GET /api/profiles?limit=50&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59825 - "GET /api/advisory/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59824 - "POST /api/tax/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59822 - "POST /api/portfolio/analyze HTTP/1.1" 200 OK

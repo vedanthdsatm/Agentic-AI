@@ -1,0 +1,11 @@
+
+> agentic-finance-dashboard@1.0.0 dev
+> vite --host 127.0.0.1 --port 5173
+
+
+  VITE v5.4.21  ready in 193 ms
+
+  ➜  Local:   http://127.0.0.1:5173/
+9:48:37 AM [vite] page reload src/main.tsx
+9:50:42 AM [vite] hmr update /src/App.tsx, /src/index.css, /src/pages/DashboardPage.tsx, /src/pages/AdvisoryPage.tsx, /src/pages/GoalsPage.tsx, /src/pages/ReportsPage.tsx, /src/pages/TaxPlannerPage.tsx, /src/pages/PortfolioPage.tsx
+10:05:34 AM [vite] page reload tailwind.config.js

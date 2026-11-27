@@ -9,10 +9,11 @@ import {
   GoalFeasibilityResult
 } from './types';
 
-const API_BASE = '/api';
+const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+const API_BASE = `${API_ORIGIN}/api`;
 
 export async function fetchHealth() {
-  const res = await fetch('/health');
+  const res = await fetch(`${API_ORIGIN}/health`);
   if (!res.ok) throw new Error('Health check failed');
   return res.json();
 }
