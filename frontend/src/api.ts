@@ -9,7 +9,22 @@ import {
   GoalFeasibilityResult
 } from './types';
 
-const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+function resolveApiOrigin(): string {
+  const raw = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+  if (raw && !raw.includes('<') && !raw.includes('>')) {
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return raw;
+      }
+    } catch {
+      // Ignore invalid URL and fall back to same-origin / Vercel rewrite proxy
+    }
+  }
+  return '';
+}
+
+const API_ORIGIN = resolveApiOrigin();
 const API_BASE = `${API_ORIGIN}/api`;
 
 export async function fetchHealth() {
