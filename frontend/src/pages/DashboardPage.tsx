@@ -3,13 +3,13 @@ import {
   Wallet,
   TrendingUp,
   Receipt,
-  ShieldAlert,
   ArrowRight,
-  Bot,
   Activity,
   Layers,
   Sparkles,
-  FileCheck
+  FileCheck,
+  Target,
+  PieChart as PieIcon
 } from 'lucide-react';
 import { StatCard } from '../components/StatCard';
 import { FinancialProfile, PortfolioAnalysisResponse, TaxAnalysisResponse } from '../types';
@@ -21,7 +21,7 @@ interface DashboardPageProps {
   onNavigate: (tab: string) => void;
 }
 
-const COLORS = ['#0284c7', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#6366f1'];
+const COLORS = ['#38bdf8', '#34d399', '#fbbf24', '#a78bfa', '#f472b6', '#22d3ee', '#fb7185'];
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({ profile, onNavigate }) => {
   const [portfolioData, setPortfolioData] = useState<PortfolioAnalysisResponse | null>(null);
@@ -52,8 +52,17 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ profile, onNavigat
 
   if (!profile) {
     return (
-      <div className="flex items-center justify-center p-12 text-slate-400">
-        Loading financial profile data...
+      <div className="space-y-6">
+        <div className="skeleton-box h-36 w-full" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="skeleton-box h-36" />
+          ))}
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="skeleton-box h-80 lg:col-span-1" />
+          <div className="skeleton-box h-80 lg:col-span-2" />
+        </div>
       </div>
     );
   }
@@ -63,91 +72,170 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ profile, onNavigat
     value: a.current_value
   })) || [];
 
-  return (
-    <div className="space-y-6">
-      {/* Top Welcome & Quick Actions */}
-      <div className="glass-card p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-semibold text-sky-400 uppercase tracking-wider">
-              Profile Overview
-            </span>
-            <span className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-              ID: {profile.profile_id}
-            </span>
-          </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">
-            Financial Health & Advisory Command Center
-          </h1>
-          <p className="text-sm text-slate-400 mt-1">
-            Age {profile.age} • {profile.employment_type.replace('_', ' ')} • Risk: <span className="text-sky-300 font-medium capitalize">{profile.risk_tolerance}</span> • Goal: <span className="text-emerald-300 font-medium capitalize">{profile.primary_goal.replace('_', ' ')}</span>
-          </p>
-        </div>
+  const quickShortcuts = [
+    {
+      tab: 'tax',
+      title: 'Compare Taxes',
+      desc: 'New vs Old Regime savings',
+      icon: Receipt,
+      gradient: 'from-emerald-500/20 to-teal-500/10 border-emerald-400/30 hover:border-emerald-400/70',
+      iconColor: 'text-emerald-300',
+    },
+    {
+      tab: 'portfolio',
+      title: 'Optimize Portfolio',
+      desc: 'Balance risk & returns',
+      icon: PieIcon,
+      gradient: 'from-violet-500/20 to-fuchsia-500/10 border-fuchsia-400/30 hover:border-fuchsia-400/70',
+      iconColor: 'text-fuchsia-300',
+    },
+    {
+      tab: 'goals',
+      title: 'Check Goals & SIP',
+      desc: 'Track target milestones',
+      icon: Target,
+      gradient: 'from-amber-500/20 to-orange-500/10 border-amber-400/30 hover:border-amber-400/70',
+      iconColor: 'text-amber-300',
+    },
+  ];
 
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => onNavigate('advisory')}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white text-xs font-semibold shadow-lg shadow-sky-500/20 transition-all hover:scale-105"
-          >
-            <Sparkles className="w-4 h-4" />
-            Launch AI Advisory (Agent 3)
-          </button>
+  return (
+    <div className="space-y-7">
+      {/* Vibrant Hero Welcome Card */}
+      <div className="relative overflow-hidden rounded-3xl border border-sky-400/30 bg-gradient-to-br from-sky-900/50 via-indigo-900/45 to-fuchsia-900/40 p-6 sm:p-8 shadow-2xl shadow-indigo-950/50">
+        <div className="absolute -top-24 -right-24 w-64 h-64 bg-fuchsia-500/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-sky-500/20 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/40">
+                Profile {profile.profile_id}
+              </span>
+              <span className="px-3 py-1 text-xs font-semibold rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 capitalize">
+                {profile.risk_tolerance} Risk
+              </span>
+              <span className="px-3 py-1 text-xs font-semibold rounded-full bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/40 capitalize">
+                Goal: {profile.primary_goal.replace(/_/g, ' ')}
+              </span>
+            </div>
+
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Your Financial Command Center
+            </h1>
+            <p className="text-base text-slate-200/90 max-w-2xl">
+              Age <strong className="text-white">{profile.age}</strong> •{' '}
+              <span className="capitalize">{profile.employment_type.replace(/_/g, ' ')}</span> •{' '}
+              Everything you need for smarter tax savings, balanced investments, and goal planning in one view.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button onClick={() => onNavigate('advisory')} className="btn-primary">
+              <Sparkles className="w-5 h-5" />
+              Ask AI Advisor
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Primary Financial Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <StatCard
           title="Gross Annual Income"
           value={`₹${(profile.annual_salary_or_business_income_inr / 100000).toFixed(2)} L`}
-          subtitle={`₹${profile.annual_salary_or_business_income_inr.toLocaleString()} / year`}
+          subtitle={`₹${profile.annual_salary_or_business_income_inr.toLocaleString()} per year`}
           icon={Wallet}
-          badge="Verified"
+          badge="Income"
           badgeColor="emerald"
         />
         <StatCard
-          title="Monthly Investment Capacity"
+          title="Monthly Investable"
           value={`₹${profile.monthly_investment_capacity_inr.toLocaleString()}`}
-          subtitle={`Living Expenses: ₹${profile.monthly_expenses_inr.toLocaleString()}/mo`}
+          subtitle={`Expenses: ₹${profile.monthly_expenses_inr.toLocaleString()}/mo`}
           icon={TrendingUp}
-          badge="Deployable"
+          badge="SIP Ready"
           badgeColor="sky"
         />
         <StatCard
-          title="Total Portfolio Value"
-          value={portfolioData?.metrics ? `₹${(portfolioData.metrics.total_portfolio_value / 100000).toFixed(2)} L` : 'Loading...'}
-          subtitle={portfolioData?.metrics ? `Sharpe: ${portfolioData.metrics.sharpe_ratio} | Vol: ${portfolioData.metrics.annualized_volatility_percent}%` : 'Historical simulation'}
+          title="Portfolio Value"
+          value={
+            loading || !portfolioData?.metrics
+              ? '...'
+              : `₹${(portfolioData.metrics.total_portfolio_value / 100000).toFixed(2)} L`
+          }
+          subtitle={
+            portfolioData?.metrics
+              ? `Return: ${portfolioData.metrics.annualized_return_percent}% • Sharpe: ${portfolioData.metrics.sharpe_ratio}`
+              : 'Calculating portfolio...'
+          }
           icon={Layers}
           badge="Agent 2"
           badgeColor="indigo"
         />
         <StatCard
-          title="Optimal Tax Regime"
-          value={taxData?.comparison?.recommended_regime?.toUpperCase() || 'COMPARING...'}
-          subtitle={taxData?.comparison ? `Saves ₹${taxData.comparison.tax_savings_with_recommended.toLocaleString()} vs alternative` : 'Verified Sec 115BAC'}
+          title="Best Tax Regime"
+          value={
+            loading || !taxData?.comparison
+              ? '...'
+              : `${taxData.comparison.recommended_regime?.toUpperCase()} Regime`
+          }
+          subtitle={
+            taxData?.comparison
+              ? `Saves ₹${taxData.comparison.tax_savings_with_recommended.toLocaleString()} / yr`
+              : 'Comparing slabs...'
+          }
           icon={Receipt}
           badge="Agent 1"
           badgeColor="amber"
         />
       </div>
 
+      {/* Quick Action Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {quickShortcuts.map((item) => {
+          const Icon = item.icon;
+          return (
+            <button
+              key={item.tab}
+              onClick={() => onNavigate(item.tab)}
+              className={`group text-left p-5 rounded-2xl bg-gradient-to-br border transition-all duration-200 hover:-translate-y-0.5 shadow-lg ${item.gradient}`}
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 rounded-xl bg-slate-900/70 border border-white/10 flex items-center justify-center">
+                    <Icon className={`w-5 h-5 ${item.iconColor}`} />
+                  </div>
+                  <div>
+                    <div className="font-display font-bold text-base text-white">{item.title}</div>
+                    <div className="text-sm text-slate-300">{item.desc}</div>
+                  </div>
+                </div>
+                <ArrowRight className="w-5 h-5 text-slate-300 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
       {/* Main Insights Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Current Asset Allocation */}
-        <div className="glass-card p-6 lg:col-span-1">
+        <div className="glass-card p-6 lg:col-span-1 flex flex-col">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-semibold text-white flex items-center gap-2">
-              <Layers className="w-4 h-4 text-sky-400" /> Current Asset Allocation
+            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <Layers className="w-5 h-5 text-sky-400" /> Asset Mix
             </h2>
             <button
               onClick={() => onNavigate('portfolio')}
-              className="text-xs text-sky-400 hover:text-sky-300 flex items-center gap-1 font-medium"
+              className="text-sm text-sky-300 hover:text-sky-200 flex items-center gap-1 font-semibold"
             >
-              Analyze <ArrowRight className="w-3 h-3" />
+              Explore <ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="h-56 relative flex items-center justify-center">
+          <div className="h-60 relative flex items-center justify-center">
             {chartData.length > 0 ? (
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
@@ -155,9 +243,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ profile, onNavigat
                     data={chartData}
                     cx="50%"
                     cy="50%"
-                    innerRadius={55}
-                    outerRadius={80}
-                    paddingAngle={3}
+                    innerRadius={58}
+                    outerRadius={88}
+                    paddingAngle={4}
                     dataKey="value"
                   >
                     {chartData.map((_, index) => (
@@ -166,24 +254,38 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ profile, onNavigat
                   </Pie>
                   <Tooltip
                     formatter={(val: number) => `₹${val.toLocaleString()}`}
-                    contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '8px', fontSize: '12px' }}
+                    contentStyle={{
+                      backgroundColor: '#0f172a',
+                      borderColor: '#38bdf8',
+                      borderRadius: '12px',
+                      fontSize: '14px',
+                      color: '#fff'
+                    }}
                   />
                 </PieChart>
               </ResponsiveContainer>
             ) : (
-              <div className="text-xs text-slate-500">Loading portfolio distribution...</div>
+              <div className="skeleton-box w-44 h-44 rounded-full" />
             )}
           </div>
 
-          <div className="space-y-1.5 mt-2 max-h-36 overflow-y-auto pr-1">
-            {portfolioData?.metrics?.asset_allocations.slice(0, 4).map((alloc, idx) => (
-              <div key={alloc.asset_code} className="flex items-center justify-between text-xs py-1 border-b border-slate-800/60">
-                <div className="flex items-center gap-2 truncate">
-                  <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: COLORS[idx % COLORS.length] }} />
-                  <span className="text-slate-300 truncate">{alloc.asset_code.replace('SYN_', '')}</span>
+          <div className="space-y-2.5 mt-3 max-h-44 overflow-y-auto pr-1">
+            {portfolioData?.metrics?.asset_allocations.slice(0, 5).map((alloc, idx) => (
+              <div
+                key={alloc.asset_code}
+                className="flex items-center justify-between text-sm py-1.5 px-2.5 rounded-xl bg-slate-800/40"
+              >
+                <div className="flex items-center gap-2.5 truncate">
+                  <span
+                    className="w-3 h-3 rounded-full shrink-0"
+                    style={{ backgroundColor: COLORS[idx % COLORS.length] }}
+                  />
+                  <span className="text-slate-200 font-medium truncate">
+                    {alloc.asset_code.replace('SYN_', '').replace(/_/g, ' ')}
+                  </span>
                 </div>
-                <div className="font-semibold text-slate-200 shrink-0">
-                  {alloc.weight_percent}% (₹{alloc.current_value.toLocaleString()})
+                <div className="font-semibold text-white shrink-0 ml-2">
+                  {alloc.weight_percent}%
                 </div>
               </div>
             ))}
@@ -191,76 +293,104 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ profile, onNavigat
         </div>
 
         {/* Tax & Risk Overview */}
-        <div className="glass-card p-6 lg:col-span-2 space-y-4">
+        <div className="glass-card p-6 lg:col-span-2 space-y-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold text-white flex items-center gap-2">
-              <Receipt className="w-4 h-4 text-emerald-400" /> Tax & Risk Optimization Status
+            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <Receipt className="w-5 h-5 text-emerald-400" /> Tax & Portfolio Health Snapshot
             </h2>
             <button
               onClick={() => onNavigate('tax')}
-              className="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-medium"
+              className="text-sm text-emerald-300 hover:text-emerald-200 flex items-center gap-1 font-semibold"
             >
-              Tax Planner <ArrowRight className="w-3 h-3" />
+              Open Tax Planner <ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
-          {taxData?.comparison && (
+          {taxData?.comparison ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className={`p-4 rounded-xl border ${taxData.comparison.recommended_regime === 'new' ? 'bg-sky-950/40 border-sky-500/40' : 'bg-slate-800/40 border-slate-700/60'}`}>
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-semibold text-sky-400 uppercase">New Tax Regime</span>
+              <div
+                className={`p-5 rounded-2xl border transition-all ${
+                  taxData.comparison.recommended_regime === 'new'
+                    ? 'bg-gradient-to-br from-sky-900/50 to-cyan-950/50 border-sky-400/60 shadow-lg shadow-sky-500/10'
+                    : 'bg-slate-800/50 border-slate-700/70'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-bold text-sky-300 uppercase tracking-wide">
+                    New Tax Regime
+                  </span>
                   {taxData.comparison.recommended_regime === 'new' && (
-                    <span className="px-2 py-0.5 text-[10px] bg-sky-500/20 text-sky-300 rounded-full font-bold">Recommended</span>
+                    <span className="px-2.5 py-0.5 text-xs bg-sky-500/25 text-sky-200 border border-sky-400/40 rounded-full font-bold">
+                      Best Choice
+                    </span>
                   )}
                 </div>
-                <div className="text-xl font-bold text-white">
+                <div className="text-2xl sm:text-3xl font-extrabold font-display text-white">
                   ₹{taxData.comparison.new_regime?.total_tax_payable.toLocaleString() || 0}
                 </div>
-                <div className="text-xs text-slate-400 mt-1">
-                  Effective rate: {taxData.comparison.new_regime?.effective_tax_rate_percent}% • Std. Deduction: ₹75,000
+                <div className="text-sm text-slate-300 mt-1.5">
+                  Effective rate: <strong className="text-white">{taxData.comparison.new_regime?.effective_tax_rate_percent}%</strong> • Std. Deduction: ₹75,000
                 </div>
               </div>
 
-              <div className={`p-4 rounded-xl border ${taxData.comparison.recommended_regime === 'old' ? 'bg-emerald-950/40 border-emerald-500/40' : 'bg-slate-800/40 border-slate-700/60'}`}>
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-semibold text-emerald-400 uppercase">Old Tax Regime</span>
+              <div
+                className={`p-5 rounded-2xl border transition-all ${
+                  taxData.comparison.recommended_regime === 'old'
+                    ? 'bg-gradient-to-br from-emerald-900/50 to-teal-950/50 border-emerald-400/60 shadow-lg shadow-emerald-500/10'
+                    : 'bg-slate-800/50 border-slate-700/70'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-bold text-emerald-300 uppercase tracking-wide">
+                    Old Tax Regime
+                  </span>
                   {taxData.comparison.recommended_regime === 'old' && (
-                    <span className="px-2 py-0.5 text-[10px] bg-emerald-500/20 text-emerald-300 rounded-full font-bold">Recommended</span>
+                    <span className="px-2.5 py-0.5 text-xs bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 rounded-full font-bold">
+                      Best Choice
+                    </span>
                   )}
                 </div>
-                <div className="text-xl font-bold text-white">
+                <div className="text-2xl sm:text-3xl font-extrabold font-display text-white">
                   ₹{taxData.comparison.old_regime?.total_tax_payable.toLocaleString() || 0}
                 </div>
-                <div className="text-xs text-slate-400 mt-1">
-                  Effective rate: {taxData.comparison.old_regime?.effective_tax_rate_percent}% • Total Deductions: ₹{taxData.comparison.old_regime?.total_deductions.toLocaleString()}
+                <div className="text-sm text-slate-300 mt-1.5">
+                  Effective rate: <strong className="text-white">{taxData.comparison.old_regime?.effective_tax_rate_percent}%</strong> • Deductions: ₹{taxData.comparison.old_regime?.total_deductions.toLocaleString()}
                 </div>
               </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="skeleton-box h-32" />
+              <div className="skeleton-box h-32" />
             </div>
           )}
 
           {/* Portfolio Risk Quick Indicators */}
-          <div className="p-4 rounded-xl bg-slate-800/40 border border-slate-700/60">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2">
-              Portfolio Downside & Resilience Metrics
+          <div className="p-5 rounded-2xl bg-slate-800/50 border border-slate-700/70">
+            <span className="text-sm font-bold text-slate-200 block mb-3">
+              Portfolio Growth & Risk Check
             </span>
-            <div className="grid grid-cols-3 gap-2 text-center">
-              <div>
-                <span className="text-[11px] text-slate-400 block">Annualized Return</span>
-                <span className="text-sm font-bold text-emerald-400">
-                  {portfolioData?.metrics?.annualized_return_percent}%
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/25 text-center">
+                <span className="text-xs font-semibold text-emerald-200 block">Annual Return</span>
+                <span className="text-xl font-extrabold font-display text-emerald-300 mt-0.5 block">
+                  {portfolioData?.metrics ? `${portfolioData.metrics.annualized_return_percent}%` : '...'}
                 </span>
+                <span className="text-xs text-slate-400">Yearly average growth</span>
               </div>
-              <div>
-                <span className="text-[11px] text-slate-400 block">Max Drawdown</span>
-                <span className="text-sm font-bold text-rose-400">
-                  {portfolioData?.metrics?.max_drawdown_percent}%
+              <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-400/25 text-center">
+                <span className="text-xs font-semibold text-rose-200 block">Max Drawdown</span>
+                <span className="text-xl font-extrabold font-display text-rose-300 mt-0.5 block">
+                  {portfolioData?.metrics ? `${portfolioData.metrics.max_drawdown_percent}%` : '...'}
                 </span>
+                <span className="text-xs text-slate-400">Worst past drop</span>
               </div>
-              <div>
-                <span className="text-[11px] text-slate-400 block">Beta to Benchmark</span>
-                <span className="text-sm font-bold text-sky-400">
-                  {portfolioData?.metrics?.beta_to_benchmark || 1.0}
+              <div className="p-3.5 rounded-xl bg-sky-500/10 border border-sky-400/25 text-center">
+                <span className="text-xs font-semibold text-sky-200 block">Market Beta</span>
+                <span className="text-xl font-extrabold font-display text-sky-300 mt-0.5 block">
+                  {portfolioData?.metrics ? (portfolioData.metrics.beta_to_benchmark || 1.0) : '...'}
                 </span>
+                <span className="text-xs text-slate-400">Sensitivity to market</span>
               </div>
             </div>
           </div>
@@ -269,58 +399,62 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ profile, onNavigat
 
       {/* Recent Agent Runs Table */}
       <div className="glass-card p-6">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2">
-            <Activity className="w-5 h-5 text-indigo-400" />
-            <h2 className="text-base font-semibold text-white">Recent Advisory Runs (Agent 3 Coordinator)</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div className="flex items-center gap-2.5">
+            <Activity className="w-5 h-5 text-fuchsia-400" />
+            <h2 className="text-lg font-bold text-white">Recent AI Advisory Plans</h2>
           </div>
           <button
             onClick={() => onNavigate('advisory')}
-            className="text-xs text-indigo-400 hover:text-indigo-300 font-medium"
+            className="text-sm text-indigo-300 hover:text-indigo-200 font-semibold flex items-center gap-1"
           >
-            Run New Planning Query →
+            Create New Plan <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
         {recentRuns.length > 0 ? (
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left text-slate-300">
-              <thead className="text-[11px] uppercase bg-slate-800/80 text-slate-400 border-b border-slate-700">
+            <table className="w-full text-sm text-left text-slate-200">
+              <thead className="text-xs uppercase bg-slate-800/80 text-slate-300 border-b border-slate-700">
                 <tr>
-                  <th className="py-2.5 px-3">Run ID</th>
-                  <th className="py-2.5 px-3">Status</th>
-                  <th className="py-2.5 px-3">Agent Routing</th>
-                  <th className="py-2.5 px-3">Executive Summary</th>
-                  <th className="py-2.5 px-3 text-right">Actions</th>
+                  <th className="py-3 px-4 rounded-tl-xl">Run ID</th>
+                  <th className="py-3 px-4">Status</th>
+                  <th className="py-3 px-4">Agents Used</th>
+                  <th className="py-3 px-4">Summary</th>
+                  <th className="py-3 px-4 text-right rounded-tr-xl">Report</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800">
-                {recentRuns.map((run) => (
-                  <tr key={run.run_id} className="hover:bg-slate-800/30 transition-colors">
-                    <td className="py-2.5 px-3 font-mono font-semibold text-sky-400">{run.run_id}</td>
-                    <td className="py-2.5 px-3">
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
-                        run.status === 'success' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                      }`}>
+              <tbody className="divide-y divide-slate-800/80">
+                {recentRuns.slice(0, 6).map((run) => (
+                  <tr key={run.run_id} className="hover:bg-slate-800/40 transition-colors">
+                    <td className="py-3.5 px-4 font-mono font-semibold text-sky-300">{run.run_id}</td>
+                    <td className="py-3.5 px-4">
+                      <span
+                        className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
+                          run.status === 'success'
+                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
+                            : 'bg-amber-500/20 text-amber-300 border border-amber-400/30'
+                        }`}
+                      >
                         {run.status}
                       </span>
                     </td>
-                    <td className="py-2.5 px-3 text-slate-400">
+                    <td className="py-3.5 px-4 text-slate-300 font-medium">
                       {run.routing?.run_tax_agent && run.routing?.run_portfolio_agent
-                        ? 'Agents 1 & 2'
+                        ? 'Tax + Portfolio'
                         : run.routing?.run_tax_agent
-                        ? 'Agent 1 (Tax)'
-                        : 'Agent 2 (Portfolio)'}
+                        ? 'Tax Planner'
+                        : 'Portfolio'}
                     </td>
-                    <td className="py-2.5 px-3 text-slate-300 truncate max-w-xs">
-                      {run.executive_summary || 'Integrated planning report generated.'}
+                    <td className="py-3.5 px-4 text-slate-200 truncate max-w-md">
+                      {run.executive_summary || 'Integrated financial planning report generated.'}
                     </td>
-                    <td className="py-2.5 px-3 text-right">
+                    <td className="py-3.5 px-4 text-right">
                       <button
                         onClick={() => onNavigate('reports')}
-                        className="text-sky-400 hover:text-sky-300 font-medium inline-flex items-center gap-1"
+                        className="text-sky-300 hover:text-sky-200 font-semibold inline-flex items-center gap-1.5"
                       >
-                        <FileCheck className="w-3.5 h-3.5" /> View PDF
+                        <FileCheck className="w-4 h-4" /> View PDF
                       </button>
                     </td>
                   </tr>
@@ -329,8 +463,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ profile, onNavigat
             </table>
           </div>
         ) : (
-          <div className="text-center py-6 text-slate-500 text-xs">
-            No advisory runs executed yet. Go to <span className="text-sky-400 font-medium cursor-pointer" onClick={() => onNavigate('advisory')}>AI Advisory</span> to initiate the first coordinated plan.
+          <div className="text-center py-8 px-4 rounded-2xl bg-slate-800/30 border border-dashed border-slate-700">
+            <p className="text-base text-slate-300 mb-3">
+              No AI advisory plans created yet for this session.
+            </p>
+            <button onClick={() => onNavigate('advisory')} className="btn-primary">
+              <Sparkles className="w-4 h-4" /> Start Your First AI Plan
+            </button>
           </div>
         )}
       </div>

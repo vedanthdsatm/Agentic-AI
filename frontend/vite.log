@@ -10,3 +10,17 @@
 9:50:42 AM [vite] hmr update /src/App.tsx, /src/index.css, /src/pages/DashboardPage.tsx, /src/pages/AdvisoryPage.tsx, /src/pages/GoalsPage.tsx, /src/pages/ReportsPage.tsx, /src/pages/TaxPlannerPage.tsx, /src/pages/PortfolioPage.tsx
 10:05:34 AM [vite] page reload tailwind.config.js
 11:37:16 AM [vite] hmr update /src/App.tsx, /src/index.css, /src/pages/DashboardPage.tsx, /src/pages/AdvisoryPage.tsx, /src/pages/GoalsPage.tsx, /src/pages/ReportsPage.tsx, /src/pages/TaxPlannerPage.tsx, /src/pages/PortfolioPage.tsx
+11:44:33 AM [vite] page reload tailwind.config.js
+11:44:35 AM [vite] page reload index.html
+11:44:36 AM [vite] hmr update /src/index.css
+11:44:38 AM [vite] hmr update /src/components/StatCard.tsx, /src/index.css
+11:44:39 AM [vite] hmr update /src/components/SyntheticDataBanner.tsx, /src/index.css
+11:44:41 AM [vite] hmr update /src/components/Navbar.tsx, /src/index.css
+11:44:43 AM [vite] hmr update /src/App.tsx, /src/index.css
+11:46:45 AM [vite] hmr update /src/pages/DashboardPage.tsx, /src/index.css
+11:46:47 AM [vite] hmr update /src/pages/TaxPlannerPage.tsx, /src/index.css
+11:46:50 AM [vite] hmr update /src/pages/PortfolioPage.tsx, /src/index.css
+11:48:06 AM [vite] hmr update /src/pages/AdvisoryPage.tsx, /src/index.css
+11:48:08 AM [vite] hmr update /src/pages/GoalsPage.tsx, /src/index.css
+11:48:11 AM [vite] hmr update /src/pages/ReportsPage.tsx, /src/index.css
+11:48:37 AM [vite] hmr update /src/components/Navbar.tsx, /src/index.css

@@ -3,32 +3,71 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
   body {
-    @apply bg-slate-950 text-slate-100 min-h-screen selection:bg-sky-500 selection:text-white;
+    @apply text-slate-100 min-h-screen selection:bg-fuchsia-500/80 selection:text-white;
+    background-color: #0b1120;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.16) 0px, transparent 48%),
+      radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.16) 0px, transparent 48%),
+      radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.12) 0px, transparent 52%);
+    background-attachment: fixed;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
   }
 }
 
 .glass-card {
-  @apply bg-slate-900/70 backdrop-blur-md border border-slate-800/80 rounded-2xl shadow-xl shadow-black/20;
+  @apply bg-slate-900/75 backdrop-blur-xl border border-slate-700/60 rounded-2xl shadow-xl shadow-black/25 transition-all duration-300;
 }
 
 .glass-card-hover {
-  @apply glass-card transition-all duration-300 hover:border-slate-700 hover:shadow-sky-500/5 hover:-translate-y-0.5;
+  @apply glass-card hover:border-sky-400/50 hover:shadow-2xl hover:shadow-sky-500/10 hover:-translate-y-1;
+}
+
+.skeleton-box {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 41, 59, 0.7) 25%,
+    rgba(51, 65, 85, 0.85) 50%,
+    rgba(30, 41, 59, 0.7) 75%
+  );
+  background-size: 200% 100%;
+  @apply animate-shimmer rounded-xl;
+}
+
+.input-field {
+  @apply w-full bg-slate-800/90 border border-slate-600/80 rounded-xl px-4 py-2.5 text-base text-white placeholder-slate-400 transition-all duration-200 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-500/30 hover:border-slate-500;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm sm:text-base text-white bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 hover:from-sky-400 hover:via-indigo-400 hover:to-purple-500 shadow-lg shadow-indigo-500/25 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.btn-emerald {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm sm:text-base text-white bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:via-teal-400 hover:to-cyan-400 shadow-lg shadow-emerald-500/25 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(15, 23, 42, 0.5);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(51, 65, 85, 0.8);
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.6), rgba(139, 92, 246, 0.6));
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 1);
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.9), rgba(139, 92, 246, 0.9));
 }
