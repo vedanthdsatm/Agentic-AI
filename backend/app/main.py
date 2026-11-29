@@ -19,7 +19,10 @@ from contextlib import asynccontextmanager
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Initializing database tables...")
-    init_db()
+    try:
+        init_db()
+    except Exception as exc:
+        logger.warning(f"Database initialization skipped (continuing in CSV/in-memory mode): {exc}")
     logger.info("System startup complete.")
     yield
     logger.info("System shutdown.")

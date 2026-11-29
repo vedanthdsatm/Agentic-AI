@@ -55,7 +55,10 @@ class Settings:
 
     # CORS
     CORS_ORIGINS: List[str] = _parse_cors_origins(os.getenv("CORS_ORIGINS"))
-    CORS_ORIGIN_REGEX: Optional[str] = os.getenv("CORS_ORIGIN_REGEX") or None
+    CORS_ORIGIN_REGEX: Optional[str] = (
+        os.getenv("CORS_ORIGIN_REGEX")
+        or (r"https://.*\.vercel\.app" if ENVIRONMENT == "production" else None)
+    )
 
     # Database URL
     DATABASE_URL: str = _normalize_database_url(

@@ -21,6 +21,7 @@ interface NavbarProps {
   profiles: ProfileSummary[];
   systemHealth: string;
   llmProvider: string;
+  onRetryConnection?: () => void;
 }
 
 const NAV_ITEMS = [
@@ -81,7 +82,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   setSelectedProfileId,
   profiles,
   systemHealth,
-  llmProvider
+  llmProvider,
+  onRetryConnection
 }) => {
   const currentIdx = profiles.findIndex((p) => p.profile_id === selectedProfileId);
 
@@ -190,13 +192,25 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </div>
 
-          <div
-            className={`hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold ${healthConfig.pill}`}
-            title={`Backend: ${systemHealth} • AI Mode: ${llmProvider}`}
+          <button
+            type="button"
+            onClick={() => {
+              if (systemHealth !== 'healthy' && onRetryConnection) {
+                onRetryConnection();
+              }
+            }}
+            className={`hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition-all ${healthConfig.pill} ${
+              systemHealth !== 'healthy' ? 'cursor-pointer hover:opacity-90' : 'cursor-default'
+            }`}
+            title={
+              systemHealth !== 'healthy'
+                ? `Backend: ${systemHealth} — click to reconnect`
+                : `Backend: ${systemHealth} • AI Mode: ${llmProvider}`
+            }
           >
             <span className={`w-2.5 h-2.5 rounded-full ${healthConfig.dot}`} />
             <span>{healthConfig.text}</span>
-          </div>
+          </button>
         </div>
       </div>
 

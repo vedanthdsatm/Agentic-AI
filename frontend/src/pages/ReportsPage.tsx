@@ -21,7 +21,7 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({ profile }) => {
 
   useEffect(() => {
     loadRuns();
-  }, []);
+  }, [profile?.profile_id]);
 
   const loadRuns = async () => {
     setLoading(true);

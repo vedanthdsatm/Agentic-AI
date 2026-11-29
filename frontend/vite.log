@@ -24,3 +24,10 @@
 11:48:08 AM [vite] hmr update /src/pages/GoalsPage.tsx, /src/index.css
 11:48:11 AM [vite] hmr update /src/pages/ReportsPage.tsx, /src/index.css
 11:48:37 AM [vite] hmr update /src/components/Navbar.tsx, /src/index.css
+11:23:08 AM [vite] hmr update /src/App.tsx, /src/index.css, /src/pages/DashboardPage.tsx, /src/pages/AdvisoryPage.tsx, /src/pages/GoalsPage.tsx, /src/pages/ReportsPage.tsx, /src/pages/TaxPlannerPage.tsx, /src/pages/PortfolioPage.tsx
+11:23:11 AM [vite] hmr update /src/App.tsx, /src/index.css
+11:23:21 AM [vite] hmr update /src/components/Navbar.tsx, /src/index.css
+11:23:28 AM [vite] hmr update /src/components/Navbar.tsx, /src/index.css
+11:23:34 AM [vite] hmr update /src/components/Navbar.tsx, /src/index.css
+11:23:40 AM [vite] hmr update /src/pages/ReportsPage.tsx, /src/index.css
+11:23:46 AM [vite] hmr update /src/pages/ReportsPage.tsx, /src/index.css
